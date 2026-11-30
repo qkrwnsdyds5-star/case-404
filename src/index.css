@@ -65,6 +65,40 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.045'/%3E%3C/svg%3E");
 }
 
+@keyframes subtle-glitch {
+  0%,
+  92%,
+  100% {
+    transform: translate(0, 0);
+    text-shadow: none;
+  }
+  94% {
+    transform: translate(-1px, 0);
+    text-shadow: 1px 0 #E5484D, -1px 0 #C5A46D;
+  }
+  96% {
+    transform: translate(1px, 0);
+    text-shadow: -1px 0 #E5484D, 1px 0 #777B82;
+  }
+}
+
+.glitch-subtle {
+  animation: subtle-glitch 4.5s steps(2, end) infinite;
+}
+
+.react-flow__minimap {
+  border-radius: 0 !important;
+}
+
+.react-flow__attribution {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid #C5A46D;
+  outline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -1,0 +1,683 @@
+import type { EvidenceItem } from '../../../types/case';
+
+export const case001Evidences: EvidenceItem[] = [
+  {
+    id: 'EV-01',
+    caseId: 'case-001',
+    type: 'document',
+    title: '공식 사건 종결 보고서 (CASE-001-OFFICIAL)',
+    timestamp: '2026-10-28 14:00:00',
+    source: '헬리오스 보안부 · 합동 초기수사팀',
+    classification: 'OFFICIAL',
+    summary:
+      '47분 정전을 하드웨어 전력 서지로 규정하고 한도윤 박사의 단독 기술 유출·도주로 사건을 조기 종결한 공식 문서.',
+    linkedPersonIds: ['P-01', 'P-02', 'P-03'],
+    linkedTimelineIds: ['TL-21', 'TL-28', 'TL-29'],
+    payload: {
+      kind: 'document',
+      docNumber: 'HLI-SEC-2026-1028-001',
+      issuer: '(주)헬리오스 바이오메트릭스 보안본부 / 제3관할 합동조사팀',
+      recipient: '이사회 및 전략기획실',
+      subject: '제3지하연구동 전산 장애 및 프로젝트 므네모시네 책임자 실종 종결 보고',
+      sections: [
+        {
+          heading: '1. 사건 개요',
+          body: '2026년 10월 14일 22:13:00부터 23:00:00까지 제3지하연구동(SUB-LEVEL 03) 주 서버 및 CCTV 스토리지 계통이 47분간 전면 중단되었다. 23:00:00 시스템 복구 직후 보안팀장 서지안이 이상을 감지하고 23:05:00 강민준 본부장에게 보고하였으며, 연구실 302 점검 결과 한도윤 박사가 실종된 상태였다.',
+        },
+        {
+          heading: '2. 공식 수사 결론',
+          body: '연구실 302 내 기밀 백업 드라이브(DRIVE-M09)가 함께 소실된 점과 한도윤 박사가 22:02 최종 로그아웃 이후 자취를 감춘 점으로 미루어, 피의자가 47분 장애 틈을 타 핵심 코어 설계도를 절취한 뒤 비상구를 통해 도주한 단독 횡령 사건으로 종결 처리한다.',
+          highlightQuote: '피의자 한도윤 단독 기술 유출 및 자발적 잠적 사건으로 종결(CLOSED)',
+        },
+        {
+          heading: '3. 비공개 부록 (보안 분류)',
+          body: '코어 마스터 키가 아직 회수되지 않았으나 비상 재발급 절차가 검토 중이다. 한편 초기 현장에서 발견된 일부 센서 이력 및 부작용 보고서는 사내 비밀유지협약에 따라 별도 봉인한다.',
+          redactedPhrase: '전임상 3차 신경독성 18% 감사 초안 및 하역장 센서 미반영분',
+        },
+      ],
+    },
+  },
+  {
+    id: 'EV-02',
+    caseId: 'case-001',
+    type: 'log',
+    title: '연구실 302 한도윤 PC 로컬 터미널 잔류 캐시',
+    timestamp: '2026-10-14 22:02:10',
+    source: 'WORKSTATION-302 // 로컬 NVMe 스왑 덤프',
+    classification: 'RECOVERED',
+    summary:
+      '한도윤의 PC에 남은 경고 문구와 공익신고서 초안, 그리고 코어 암호화가 살아있는 생체 신호(LIVE_PULSE)를 요구한다는 시스템 명세.',
+    linkedPersonIds: ['P-01'],
+    linkedTimelineIds: ['TL-04', 'TL-15'],
+    payload: {
+      kind: 'log',
+      systemName: 'WS-302-HANDOYUN // SWAP_CACHE_DUMP',
+      entries: [
+        {
+          id: 'L02-1',
+          timestamp: '21:15:04',
+          level: 'INFO',
+          code: 'PKG_INIT',
+          message: '아카이브 생성 시작: MFDS_WHISTLEBLOW_MNEMOSYNE_TOXICITY_18PCT.enc',
+        },
+        {
+          id: 'L02-2',
+          timestamp: '21:44:29',
+          level: 'INFO',
+          code: 'CORE_SPEC',
+          message:
+            'MNEMOSYNE_MASTER_KEY 정책 확인: IRIS + FINGERPRINT + LIVE_PULSE (생존 맥박 필수 — 사후 무효화)',
+          anomaly: true,
+        },
+        {
+          id: 'L02-3',
+          timestamp: '22:01:48',
+          level: 'WARN',
+          code: 'SSH_INTRUSION',
+          message: '외부 관리자 세션(B2-MNT-04)에서 WS-302 원격 파일 감시 감지됨',
+        },
+        {
+          id: 'L02-4',
+          timestamp: '22:02:10',
+          level: 'CRITICAL',
+          code: 'NOTE_RESIDUE',
+          message: '사용자 마지막 입력 잔류 텍스트: "당신이 보고 있는 기록은 진실이 아니다."',
+          anomaly: true,
+        },
+      ],
+    },
+    interactiveTrigger: {
+      id: 'EV02_DECRYPT_DRAFT',
+      label: '손상된 공익신고서 임시 캐시 해독 [DECRYPT DRAFT]',
+      revealedDetail:
+        '[복구된 초안 헤더] 수신: 식품의약품안전처 공익제보센터 / 공익감사원 | 발신: 한도윤 | 제목: (주)헬리오스 프로젝트 므네모시네 3차 전임상 해마 신경독성(18.2%) 데이터 고의 누락 고발. — 한도윤은 기밀 매각이 아니라 부작용 은폐를 고발하려 했으며, 마스터 키는 그의 생존 맥박(LIVE_PULSE)을 요구하므로 범인들이 그를 즉사시킬 수 없었음이 확인됩니다.',
+    },
+  },
+  {
+    id: 'EV-03',
+    caseId: 'case-001',
+    type: 'email',
+    title: '강민준 → 한도윤 보안 회신 이메일',
+    timestamp: '2026-10-13 19:22:15',
+    source: '사내 보안 메일 아카이브 (삭제함 복구)',
+    classification: 'RECOVERED',
+    summary:
+      '사건 전날 한도윤의 임상 중단 권고에 대해 강민준 본부장이 3,200억 투자 조인식을 이유로 자료 폐기를 종용한 메일.',
+    linkedPersonIds: ['P-01', 'P-02'],
+    linkedTimelineIds: [],
+    payload: {
+      kind: 'email',
+      from: '강민준 본부장 <mjkang@helios-bio.internal>',
+      to: '한도윤 수석 <dyhan@helios-bio.internal>',
+      sentAt: '2026-10-13 19:22:15 (KST)',
+      subject: 'RE: [긴급] 므네모시네 3차 전임상 독성 데이터 보정 요청 건',
+      securityTag: 'CONFIDENTIAL // INTERNAL ONLY',
+      body: [
+        '한 박사. 자네가 올린 임상 보류 권고서 잘 읽어봤네.',
+        '하지만 지금이 어느 때인지 잊었나? 다음 주 월요일(10월 19일) Vanguard Bio-Capital과의 3,200억 원 규모 시리즈 D 최종 조인식이 코앞일세.',
+        '그 보고서가 이사회나 외부 규제기관 손에 들어가는 순간 투자 철회는 물론이고 우리 회사, 나, 그리고 자네 연구팀 전체가 배임과 사기로 공중분해 될 거야.',
+        '10월 19일 서명이 끝날 때까지 3차 독성 수치는 존재하지 않는 것으로 하세. 자네 미래와 후배들(박소연 선임 포함) 앞날도 생각해야지.',
+      ],
+      highlightedLine:
+        '다음 주 월요일(10월 19일) 3,200억 원 규모 최종 조인식 전까지 3차 독성 수치는 존재하지 않는 것으로 하세.',
+    },
+  },
+  {
+    id: 'EV-04',
+    caseId: 'case-001',
+    type: 'log',
+    title: '정문 게이트 카드 vs 광학 IR 센서 대조 로그',
+    timestamp: '2026-10-14 21:40 ~ 22:11',
+    source: '물리보안 통합 게이트웨이 (B1 로비)',
+    classification: 'INTERCEPTED',
+    summary:
+      '서지안(SEC-011)이 22:10 퇴근 태그를 찍었으나 실제 광학 인원 카운터 통과자는 0명이었으며, 보조문(W01) 경보가 21:55와 22:07에 울렸다.',
+    linkedPersonIds: ['P-03', 'P-05'],
+    linkedTimelineIds: ['TL-06', 'TL-12', 'TL-18', 'TL-19'],
+    payload: {
+      kind: 'log',
+      systemName: 'GATE_ACCESS_VS_IR_OPTICAL_COUNTER',
+      entries: [
+        {
+          id: 'L04-1',
+          timestamp: '21:40:12',
+          level: 'INFO',
+          code: 'RFID_EXIT',
+          message: 'CARD: RES-09 (박소연) 정문 OUT 태그 | IR-GATE-01 통과 카운트: +1 (일치)',
+        },
+        {
+          id: 'L04-2',
+          timestamp: '21:55:10',
+          level: 'WARN',
+          code: 'DOOR_AJAR_W01',
+          message: '1층 서쪽 보조출입문(W01) 4초간 열림 감지 (경비실 알람 무음 상태)',
+          anomaly: true,
+        },
+        {
+          id: 'L04-3',
+          timestamp: '22:07:15',
+          level: 'WARN',
+          code: 'DOOR_AJAR_W01',
+          message: '1층 서쪽 보조출입문(W01) 3초간 급격히 열림 후 닫힘',
+          anomaly: true,
+        },
+        {
+          id: 'L04-4',
+          timestamp: '22:10:00',
+          level: 'CRITICAL',
+          code: 'SPOOF_DETECT',
+          message:
+            'CARD: SEC-011 (서지안) 정문 OUT 태그 | IR-GATE-01 실제 통과 인원: 0명 (원격 테스트 명령 INJECT)',
+          anomaly: true,
+        },
+      ],
+    },
+  },
+  {
+    id: 'EV-05',
+    caseId: 'case-001',
+    type: 'log',
+    title: 'B3 서버실 UPS 수동 바이패스 & 크론 스크립트 덤프',
+    timestamp: '2026-10-14 22:12:48',
+    source: 'B3 전력제어 PLC & 유지보수 단말(B2-MNT-04)',
+    classification: 'INTERCEPTED',
+    summary:
+      '47분 정전은 하드웨어 고장이 아니라 22:12:48 서버실 내부에서 사람이 수동 바이패스 레버를 당기고 예약 스크립트를 실행한 결과다.',
+    linkedPersonIds: ['P-03'],
+    linkedTimelineIds: ['TL-20', 'TL-21', 'TL-27', 'TL-28'],
+    payload: {
+      kind: 'log',
+      systemName: 'B3_UPS_CONTROLLER // B2-MNT-04_SHELL',
+      entries: [
+        {
+          id: 'L05-1',
+          timestamp: '22:11:40',
+          level: 'ALERT',
+          code: 'LOCAL_SSH',
+          message: '로컬 유지보수 터미널 B2-MNT-04 로그인: user=sec_admin (서지안 권한)',
+          anomaly: true,
+        },
+        {
+          id: 'L05-2',
+          timestamp: '22:12:05',
+          level: 'CRITICAL',
+          code: 'CRON_EXEC',
+          message: '예약 스크립트 등록: ./0x2213_WIPE_47M.sh --duration=2820s --restore-at=23:00:00',
+          anomaly: true,
+        },
+        {
+          id: 'L05-3',
+          timestamp: '22:12:48',
+          level: 'CRITICAL',
+          code: 'MANUAL_BYPASS',
+          message:
+            'B3 서버실 물리 릴레이 스위치 [MANUAL_BYPASS_ENGAGED] — 기계식 레버 수동 조작 감지',
+          anomaly: true,
+        },
+        {
+          id: 'L05-4',
+          timestamp: '22:13:00',
+          level: 'ALERT',
+          code: 'BLACKOUT_START',
+          message: 'CCTV 스토리지 & 출입통제 데몬 47분간 강제 정지 (23:00:00 자동 복구 예약)',
+        },
+      ],
+    },
+  },
+  {
+    id: 'EV-06',
+    caseId: 'case-001',
+    type: 'audio',
+    title: '연구실 302 인접 복도 환경 마이크 녹취 (2트랙)',
+    timestamp: '2026-10-14 18:30 & 22:03',
+    source: 'B3 연구동 소음 모니터링 백업 버퍼',
+    classification: 'RECOVERED',
+    summary:
+      '18:30 박소연과의 언쟁(트랙 A)과 22:03 복도에서 한도윤을 약물로 제압하며 "맥박 확인해"라고 말한 현장 음성(트랙 B).',
+    linkedPersonIds: ['P-01', 'P-04', 'P-05'],
+    linkedTimelineIds: ['TL-01', 'TL-16'],
+    payload: {
+      kind: 'audio',
+      recorderLocation: 'SUB-LEVEL 03 // B3-C04 복도 천장 음향센서',
+      tracks: [
+        {
+          id: 'TRK-A',
+          label: 'TRACK A // 18:30:00 연구실 302 앞',
+          recordedAt: '2026-10-14 18:30:00',
+          durationSec: 28,
+          frequencyProfile: 'speech',
+          transcript: [
+            {
+              timeSec: 2,
+              timecode: '00:02',
+              speaker: '박소연 (P-05)',
+              text: '박사님, 지금 이 보고서를 외부에 공개하시면 저까지 연구 윤리 위반으로 같이 몰려요!',
+            },
+            {
+              timeSec: 12,
+              timecode: '00:12',
+              speaker: '한도윤 (P-01)',
+              text: '그 서류엔 내 최종 승인 서명만 남기고 네 이름은 뺄 거야. 그러니까 오늘 밤엔 절대 남지 말고 바로 퇴근해.',
+              keyClue: true,
+            },
+            {
+              timeSec: 21,
+              timecode: '00:21',
+              speaker: '박소연 (P-05)',
+              text: '하지만 박사님 혼자서 어떻게 감당하시려고요...',
+            },
+          ],
+        },
+        {
+          id: 'TRK-B',
+          label: 'TRACK B // 22:03:40 B3-C04 복도 사각지대',
+          recordedAt: '2026-10-14 22:03:40',
+          durationSec: 32,
+          frequencyProfile: 'low-pass',
+          transcript: [
+            {
+              timeSec: 3,
+              timecode: '00:03',
+              speaker: '한도윤 (P-01)',
+              text: '윤 관리자? 이 밤에 여기엔 무슨 일로— 잠깐, 손에 든 게 뭡니까!',
+            },
+            {
+              timeSec: 10,
+              timecode: '00:10',
+              speaker: '현장 효과음',
+              text: '[둔탁한 충돌음 및 금속 시계가 바닥에 떨어져 깨지는 소리]',
+            },
+            {
+              timeSec: 17,
+              timecode: '00:17',
+              speaker: '윤태영 (P-04) 추정',
+              text: '움직이지 마십시오. ...맥박 확인해. 주사량 과다 안 되게 정량만 들어가야 코어 키가 살아있어.',
+              keyClue: true,
+            },
+            {
+              timeSec: 26,
+              timecode: '00:26',
+              speaker: '현장 효과음',
+              text: '[저온실 방화문 개폐음 및 무거운 물체를 끌고 가는 마찰음]',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: 'EV-07',
+    caseId: 'case-001',
+    type: 'log',
+    title: 'B2 하역장 아날로그 노면 중량 루프 센서 기록',
+    timestamp: '2026-10-14 22:14 ~ 22:47',
+    source: 'B2 하역장 독립형 PLC 인쇄 롤지 (NODE-47 촬영 복구)',
+    classification: 'INTERCEPTED',
+    summary:
+      'IT 서버와 분리된 아날로그 도로 중량 센서 기록. 47분 공백 한복판에 4.60t 냉동탑차가 들어와 +220kg 늘어난 4.82t으로 출차했다.',
+    linkedPersonIds: ['P-01', 'P-02', 'P-04', 'P-06'],
+    linkedTimelineIds: ['TL-22', 'TL-24', 'TL-25', 'TL-26'],
+    payload: {
+      kind: 'log',
+      systemName: 'B2_DOCK_ANALOG_WEIGHT_LOOP (OFF-GRID PLC)',
+      entries: [
+        {
+          id: 'L07-1',
+          timestamp: '22:14:20',
+          level: 'ALERT',
+          code: 'LOOP_IN',
+          message: '진입 차량 감지 | 축중량: 1.82t (대형 세단 규격) | IT 서버 정전 중 기록',
+          anomaly: true,
+        },
+        {
+          id: 'L07-2',
+          timestamp: '22:38:05',
+          level: 'ALERT',
+          code: 'LOOP_IN',
+          message: '진입 차량 감지 | 축중량: 4.60t (중형 2.5t 냉동탑차 공차 규격)',
+          anomaly: true,
+        },
+        {
+          id: 'L07-3',
+          timestamp: '22:44:10',
+          level: 'CRITICAL',
+          code: 'LOOP_OUT_DELTA',
+          message:
+            '출차 차량 감지 | 축중량: 4.82t (+220kg 중량 증가 — 이동식 냉동박스 145kg + 성인 1인 75kg 추정)',
+          anomaly: true,
+        },
+        {
+          id: 'L07-4',
+          timestamp: '22:47:02',
+          level: 'ALERT',
+          code: 'LOOP_OUT',
+          message: '출차 차량 감지 | 축중량: 1.82t (22:14 진입 승용 세단과 동일 중량)',
+        },
+      ],
+    },
+  },
+  {
+    id: 'EV-08',
+    caseId: 'case-001',
+    type: 'photo',
+    title: 'B2 비상계단 도어 & CRYO-02 복도 감식 사진',
+    timestamp: '2026-10-15 09:15:00',
+    source: '초기 감식반 미공개 현장 스틸 (확대 분석 가능)',
+    classification: 'RECOVERED',
+    summary:
+      '비상계단 잠금 센서에 붙였던 테이프 흔적과 니트릴 장갑 파편, 그리고 CRYO-02 앞 바닥에서 22:04:12에 멈춘 한도윤의 손목시계.',
+    linkedPersonIds: ['P-01', 'P-04'],
+    linkedTimelineIds: ['TL-02', 'TL-08', 'TL-16'],
+    payload: {
+      kind: 'photo',
+      scenes: [
+        {
+          id: 'SCENE-A',
+          label: 'PHOTO A // B2 비상계단 도어 프레임',
+          location: 'B2-EXIT-02 자석 잠금센서 상단',
+          capturedAt: '2026-10-15 09:14:22',
+          visualKey: 'b2_stairs',
+          caption: '200% 이상 확대 시 센서 접점의 테이프 잔여물과 의료용 니트릴 장갑 파편 식별 가능',
+          hotspots: [
+            {
+              id: 'HS-A1',
+              xPct: 58,
+              yPct: 42,
+              title: '투명 절연테이프 접착 잔여물',
+              detail:
+                '자석 도어 센서 접점 위에 테이프를 덧대어 문이 열려도 "닫힘" 신호가 유지되게 만든 무단 재잠입 트릭 흔적.',
+              minZoom: 1.5,
+            },
+            {
+              id: 'HS-A2',
+              xPct: 65,
+              yPct: 51,
+              title: '파란색 의료용 니트릴 장갑 미세 파편',
+              detail:
+                '테이프 끝부분에 뜯겨 남은 의료용 파우더프리 니트릴 장갑 조각. 일반 보안팀이 아닌 임상안전실(윤태영) 비품 규격과 일치.',
+              minZoom: 2,
+            },
+          ],
+        },
+        {
+          id: 'SCENE-B',
+          label: 'PHOTO B // CRYO-02 앞 복도 B3-C04 바닥',
+          location: 'B3 저온시약보관실 출입문 좌측 사각지대',
+          capturedAt: '2026-10-15 09:22:08',
+          visualKey: 'cryo_watch',
+          caption: '피해자 몸싸움 과정에서 떨어진 파손 손목시계 및 바닥 끌림 흔적',
+          hotspots: [
+            {
+              id: 'HS-B1',
+              xPct: 46,
+              yPct: 56,
+              title: '정지 시각 22:04:12 파손 손목시계',
+              detail:
+                '유리가 깨지며 초침이 22:04:12에 정확히 멈춰 있음. 한도윤이 47분 정전(22:13)보다 9분 먼저 이미 제압당했음을 증명.',
+              minZoom: 1.5,
+            },
+            {
+              id: 'HS-B2',
+              xPct: 72,
+              yPct: 68,
+              title: '바닥 고무 밑창·케이스 긁힘선',
+              detail:
+                '무거운 물체(한도윤 및 이동식 컨테이너 #C-04)를 CRYO-02 내부에서 화물 리프트 쪽으로 끌어낸 방향성 자국.',
+              minZoom: 2,
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: 'EV-09',
+    caseId: 'case-001',
+    type: 'document',
+    title: '약품 캐비닛(MED-CAB-02) 대장 & CRYO-02 온도 로그',
+    timestamp: '2026-10-14 21:51 ~ 22:12',
+    source: '임상안전관리시스템 & 환경제어센서 백업',
+    classification: 'RECOVERED',
+    summary:
+      '윤태영 계정으로 마취유도제 에토미데이트 2바이알이 허위 파기 처리되었고, 직후 CRYO-02가 -80℃에서 +4℃(생존 냉장 모드)로 전환되었다.',
+    linkedPersonIds: ['P-04'],
+    linkedTimelineIds: ['TL-09', 'TL-17'],
+    payload: {
+      kind: 'document',
+      docNumber: 'BIO-MED-CRYO-20261014',
+      issuer: '임상안전관리 DB · CRYO-02 환경모니터링',
+      recipient: '감사 추적 파일',
+      subject: '에토미데이트 반출 이력 및 CRYO-02 급격한 온도 변화 기록',
+      sections: [
+        {
+          heading: '1. 약품 캐비닛(MED-CAB-02) 반출 기록',
+          body: '21:51:20 | 사용자: MED-04 (윤태영 개인 PIN) | 품목: Etomidate 20mg/10mL × 2 Vials (단시간 정맥 마취유도제) | 사유: "유효기간 임박 자체 폐기" | 특이사항: 필수 규정인 폐기 인증 사진 첨부 누락.',
+          highlightQuote: '21:51:20 윤태영 계정으로 에토미데이트 2바이알 반출 (폐기 사진 누락)',
+        },
+        {
+          heading: '2. CRYO-02 챔버 온습도 텔레메트리 (22:13 정전 직전)',
+          body: '22:04:50 기준 -80.2℃ 정상 유지 → 22:05:10 수동 명령 [STANDBY_DEFROST / TARGET: +4.0℃] 입력 → 22:09:00 챔버 내부 -12.4℃ 상승 → 22:12:30 +3.8℃ 도달 후 전산 블랙아웃 진입.',
+          highlightQuote:
+            '피해자를 냉동 시료 컨테이너(#C-04)에 넣어 반출하되 동사시키지 않고 맥박(LIVE_PULSE)을 유지하기 위한 +4℃ 전환',
+        },
+      ],
+    },
+  },
+  {
+    id: 'EV-10',
+    caseId: 'case-001',
+    type: 'message',
+    title: 'SIGNAL-X 지시 패킷 & 한도윤 웨어러블 심박 로그',
+    timestamp: '2026-10-14 22:01 ~ 22:06',
+    source: '암호화 메신저 잔류 캐시 & 헬스 클라우드 동기화',
+    classification: 'INTERCEPTED',
+    summary:
+      '강민준의 코드명 DIRECTOR-01이 "13분 정각에 끊어"라고 지시한 직후, 22:04:12 한도윤의 스마트워치가 낙하 충격과 급격한 심박 저하를 기록했다.',
+    linkedPersonIds: ['P-01', 'P-02', 'P-03'],
+    linkedTimelineIds: ['TL-14', 'TL-16'],
+    payload: {
+      kind: 'message',
+      platform: 'SIGNAL-X E2EE / HEALTH-SYNC',
+      channelName: 'EXEC_OP_1014 & BIOMETRIC_WATCH_P01',
+      packets: [
+        {
+          id: 'M10-1',
+          timestamp: '22:01:05',
+          sender: 'DIRECTOR-01 (강민준 호출부호)',
+          senderRole: '지휘 발신',
+          text: 'B2 하역장 10분 내 진입한다. 샘플 확보 전까지 셔터 내리지 마. 13분 정각에 끊어.',
+          highlight: true,
+        },
+        {
+          id: 'M10-2',
+          timestamp: '22:01:38',
+          sender: 'SEC-LEAD (서지안)',
+          senderRole: '수신 확인',
+          text: '로컬 콘솔 준비 완료. 10분 퇴근 태그 찍고 바로 바이패스 내리겠습니다.',
+          highlight: true,
+        },
+        {
+          id: 'M10-3',
+          timestamp: '22:04:12',
+          sender: 'HAN_WATCH_01 (웨어러블 자동 동기화)',
+          senderRole: '생체 텔레메트리',
+          text: '[FALL_DETECTED] 충격 가속도 4.7G 감지 — 이후 90초 내 심박수 132bpm → 54bpm 급감 (진정/마취 반응 전형)',
+          highlight: true,
+        },
+      ],
+      metadataBlock: [
+        { key: 'DIRECTOR-01 바인딩 단말', value: 'KANG_IPHONE_16 (강민준 명의)', highlight: true },
+        { key: '웨어러블 연결 두절 시각', value: '22:13:00 (연구동 전산 중단과 동시)' },
+      ],
+    },
+  },
+  {
+    id: 'EV-11',
+    caseId: 'case-001',
+    type: 'document',
+    title: '특수용역 이체 내역 & 차량 하이패스·기지국 비콘 로그',
+    timestamp: '2026-10-11 ~ 2026-10-14',
+    source: '금융추적 협조자료 & 한국도로공사·기지국 영장 사본',
+    classification: 'INTERCEPTED',
+    summary:
+      '강민준 개인 법인이 네오콜드 냉동차량(84모 4712)과 윤태영 채무에 자금을 지급했고, 사건 당일 강민준 본인 차량·휴대전화가 판교 연구동 하역장에 체류했다.',
+    linkedPersonIds: ['P-02', 'P-04'],
+    linkedTimelineIds: ['TL-22', 'TL-24', 'TL-26'],
+    payload: {
+      kind: 'document',
+      docNumber: 'FIN-TEL-TRACE-404-11',
+      issuer: '금융·통신 외부 레이어 교차 데이터',
+      recipient: '감찰 조사관',
+      subject: '강민준 자금 흐름 및 10월 14일 22시 이동 동선',
+      sections: [
+        {
+          heading: '1. 자금 이체 및 채무 변제 내역',
+          body: '2026-10-11: K-MED HOLDINGS (실소유주 강민준) → (주)네오콜드 로지스틱스 (배차 차량: 84모 4712 냉동탑차) 8,500만 원 긴급 특수이송 용역비 송금.\n2026-10-13: K-MED HOLDINGS → 윤태영 의료소송 채권단 1억 원 대위변제 처리.',
+          highlightQuote: '강민준 개인 법인 → 네오콜드(84모 4712) 8,500만 원 & 윤태영 1억 원 변제',
+        },
+        {
+          heading: '2. 차량 하이패스 및 기지국 비콘 기록 (강남 자택 진술 붕괴)',
+          body: '강민준 법인 차량(제네시스 G90, 공차 1.82t 기준과 부합): 22:05:14 판교 IC 진입 → 22:15~22:45 KANG_IPHONE_16 기기가 헬리오스 제3연구동 B2 하역장 전용 펨토셀 중계기에 지속 연결됨 → 22:51:08 판교 IC 상행선 진출.',
+          highlightQuote: '22:15 ~ 22:45 강민준 본인 단말이 B2 하역장 중계기에 직접 접속됨',
+        },
+      ],
+    },
+  },
+  {
+    id: 'EV-12',
+    caseId: 'case-001',
+    type: 'message',
+    title: 'B3 Wi-Fi 접속 로그 & 익명 제보자(NODE-47) 메타데이터',
+    timestamp: '2026-10-14 21:59 ~ 22:25',
+    source: '사내 AP 로그 & CASE 404 수신 패킷 서명',
+    classification: 'INTERCEPTED',
+    summary:
+      '박소연이 21:59 B3 휴게실에 들렀다가 복도 범행을 목격하고 22:07 탈출한 뒤 공포 속에서 작성한 메모와, 그녀가 NODE-47 제보자임을 증명하는 PGP 키.',
+    linkedPersonIds: ['P-05'],
+    linkedTimelineIds: ['TL-06', 'TL-13', 'TL-18'],
+    payload: {
+      kind: 'message',
+      platform: 'B3-AP-03 LOG // NODE-47 PGP',
+      channelName: 'SOYEON-TAB-09_RECOVERY',
+      packets: [
+        {
+          id: 'M12-1',
+          timestamp: '21:59:30',
+          sender: 'B3-AP-03 (지하3층 휴게실 공유기)',
+          senderRole: '네트워크 로그',
+          text: 'MAC: SOYEON-TAB-09 자동 재접속 확인 (22:06:40 신호 끊김 — 총 7분 체류)',
+        },
+        {
+          id: 'M12-2',
+          timestamp: '22:25:14',
+          sender: '박소연 태블릿 미발송 메모 초안',
+          senderRole: '로컬 임시저장',
+          text: '태블릿 가지러 B3 내려갔다가 복도 끝에서 하얀 가운 입은 남자가 주사기를 들고 쓰러진 한 박사님을 끌고 가는 걸 봤다. 지금 경찰에 가면 나까지 죽을지도 모른다. 박사님이 며칠 전 나한테 맡겨둔 백업 조각을 익명 릴레이로 보내야 한다.',
+          highlight: true,
+        },
+      ],
+      metadataBlock: [
+        { key: 'NODE-47 발신 패킷 PGP 키 지문', value: '4F9A-88C1-SOYEON-DEV-KEY-9E02', highlight: true },
+        { key: '일치 대상', value: '박소연 연구용 태블릿 개발자 서명 공개키와 100% 일치' },
+      ],
+    },
+    interactiveTrigger: {
+      id: 'EV12_VERIFY_PGP',
+      label: 'NODE-47 공개키 지문 교차 대조 [VERIFY PGP]',
+      revealedDetail:
+        '[PGP 서명 검증 완료] 제보자 NODE-47의 전송 패킷 서명 지문(4F9A-88C1...9E02)은 박소연의 개인 태블릿 개발자 키와 수학적으로 완전히 일치합니다. 그녀는 공범이 아니라 현장을 목격하고 도주한 유일한 내부 고발자입니다.',
+    },
+  },
+  {
+    id: 'EV-13',
+    caseId: 'case-001',
+    type: 'log',
+    title: '야간 경비 단말 · 편의점 결제 · 순찰 일지 대조표 (오현석)',
+    timestamp: '2026-10-14 21:53 ~ 22:30',
+    source: '경비실 단말기 & 전자순찰(NFC) & 법인 감사자료',
+    classification: 'RECOVERED',
+    summary:
+      '야간 보안반장 오현석이 보조문 경보를 끄고 무단 이석해 침입을 놓친 뒤, 강민준 측 재계약 보장 및 300만 원 격려금을 받고 순찰 일지를 허위로 작성한 기록.',
+    linkedPersonIds: ['P-06', 'P-02'],
+    linkedTimelineIds: ['TL-10', 'TL-11', 'TL-12'],
+    payload: {
+      kind: 'log',
+      systemName: 'GUARD-DESK-01 // NFC_PATROL_AUDIT',
+      entries: [
+        {
+          id: 'L13-1',
+          timestamp: '21:53:10',
+          level: 'WARN',
+          code: 'BUZZER_MUTE_W01',
+          message: '경비 단말 조작(작업자: 오현석) — 서쪽 보조문(W01) 도어 열림 경보음 수동 음소거',
+          anomaly: true,
+        },
+        {
+          id: 'L13-2',
+          timestamp: '22:01:18',
+          level: 'ALERT',
+          code: 'ABSENT_POS',
+          message:
+            '오현석 개인 체크카드 결제: 판교역 인근 무인편의점 (21:54~22:09 정문 경비실 무단 이석 입증)',
+          anomaly: true,
+        },
+        {
+          id: 'L13-3',
+          timestamp: '22:30:00',
+          level: 'ALERT',
+          code: 'PATROL_MISMATCH',
+          message:
+            '수기 일지: "22:30 B2~B3 순찰 이상 무"(오현석 서명) vs 전자 NFC 태그 스캔 기록: 0건 (허위 사후 작성)',
+          anomaly: true,
+        },
+        {
+          id: 'L13-4',
+          timestamp: '10-16 11:00',
+          level: 'INFO',
+          code: 'BONUS_EXEC',
+          message:
+            '강민준 결재 라인: 외주 경비업체 재계약 특약 승인 + 오현석 개인 계좌 "비상대응 격려금" 300만 원 입금 (납치 사전 공모 정황 없음)',
+        },
+      ],
+    },
+    interactiveTrigger: {
+      id: 'EV13_PATROL_AUDIT',
+      label: '오현석 통화·계좌 감사 주석 확인 [AUDIT CHECK]',
+      revealedDetail:
+        '[감사 판정] 오현석은 21:53 경보 음소거와 21:54~22:09 무단 이석이라는 중대한 직무유기를 저질렀고, 사후 징계와 계약 해지를 피하려 강민준의 압박에 굴복해 허위 순찰 일지를 쓰고 하역장 롤지 보고를 누락했습니다. 다만 사전 납치 작전이나 22:13 정전에 직접 가담한 증거는 발견되지 않았습니다.',
+    },
+  },
+  {
+    id: 'EV-14',
+    caseId: 'case-001',
+    type: 'document',
+    title: '투자 실사 PDF 수정 메타데이터 & 최유진 통화·귀가 로그',
+    timestamp: '2026-10-12 ~ 2026-10-14 22:19',
+    source: 'IR 문서서버 이력 & 통신·주거지 주차장 LPR 기록',
+    classification: 'INTERCEPTED',
+    summary:
+      '최유진이 투자용 문서에서 부작용 도표를 삭제하고 당일 21:30 한도윤을 협박했으나, 21:46 여의도 결제 후 22:19 서울 자택 귀가가 물리적으로 입증됨.',
+    linkedPersonIds: ['P-07', 'P-01'],
+    linkedTimelineIds: ['TL-05', 'TL-07', 'TL-23'],
+    payload: {
+      kind: 'document',
+      docNumber: 'IR-META-ALIBI-2026-14',
+      issuer: '전략기획실 문서관리 로그 · 서초구 주거단지 입출차 기록',
+      recipient: '감찰 조사관',
+      subject: '최유진 수석 매니저의 데이터 조작 가담 여부 및 10/14 22시 물리적 소재 검증',
+      sections: [
+        {
+          heading: '1. Vanguard 투자 실사 문서 변조 및 압박 통화 (별건 비리)',
+          body: '2026-10-12 16:40: MNEMOSYNE_VANGUARD_IR_v4.pdf 수정자: CHOI_YJ (최유진) — 3차 전임상 신경독성 부작용 그래프(14~16페이지) 영구 삭제 및 재저장.\n2026-10-14 21:30:18: 최유진 → 한도윤 발신 통화(2분 40초) 녹음 요약: "박사님, 다음 주 조인식 망치면 저나 본부장님만 다치는 게 아닙니다. 오늘 밤 안에 원본 파기하세요."',
+          highlightQuote: '부작용 자료 삭제(10/12) 및 한도윤 협박 통화(21:30)로 강력한 기업 비리 공모자임은 사실',
+        },
+        {
+          heading: '2. 10월 14일 야간 물리적 이동 및 귀가 알리바이 검증',
+          body: '21:46:11 여의도 콘래드 부근 레스토랑 법인카드 직접 서명 결제 → 22:19:40 서울 서초구 반포 자택 지하주차장 본인 차량 LPR 입차 인식 → 22:21:05 현관 스마트도어락 생체 지문(CHOI_YJ) 해제 확인.',
+          highlightQuote:
+            '22:19:40 서울 서초구 자택 귀가가 물리적으로 확정되어 동시간대 판교 연구동 납치·정전 현장 실행에는 불참',
+        },
+      ],
+    },
+  },
+];
